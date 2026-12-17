@@ -1,0 +1,11 @@
+@Documents.API_HostAddress = http://localhost:5016
+
+GET {{Documents.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Documents.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,1 +1,25 @@
-<Solution />
+<Solution>
+  <Folder Name="/Gateway/">
+    <Project Path="Backend/Gateway/ApiGateway/ApiGateway.csproj" Id="2e837bdc-098b-4952-9523-6c48ee8948ff" />
+  </Folder>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Categories/">
+    <Project Path="Backend/Services/Categories/Categories.API/Categories.API.csproj" Id="caa657f1-2ab6-4522-8239-06a06162daca" />
+    <Project Path="Backend/Services/Categories/Categories.Application/Categories.Application.csproj" Id="4e1c2ce4-5e8d-47e8-bc80-3c3f60246430" />
+    <Project Path="Backend/Services/Categories/Categories.Domain/Categories.Domain.csproj" Id="f9ce434a-1333-4a43-903f-7a29c110899c" />
+    <Project Path="Backend/Services/Categories/Categories.Infrastructure/Categories.Infrastructure.csproj" Id="06e66605-926c-4ca5-a3bc-25513dc3cb4f" />
+    <Project Path="Backend/Services/Categories/Categories.Test/Categories.Test.csproj" Id="1f3c2653-bd9e-4778-a68c-87d1bd4e1aa7" />
+  </Folder>
+  <Folder Name="/Services/Documents/">
+    <Project Path="Backend/Services/Documents/Documents.API/Documents.API.csproj" Id="6021820c-540f-41d7-85be-d29067460811" />
+    <Project Path="Backend/Services/Documents/Documents.Test/Documents.Test.csproj" Id="96014c9d-4e01-4df0-b686-44cec53c8f82" />
+    <Project Path="Backend/Services/Documents/Documents.Worker/Documents.Worker.csproj" Id="20572f2e-3a65-4174-8ac8-de27c88feedd" />
+  </Folder>
+  <Folder Name="/Services/Transactions/">
+    <Project Path="Backend/Services/Transactions/Transactions.API/Transactions.API.csproj" Id="8e11eaa1-8f5b-44ef-8d65-9b447e027c0e" />
+    <Project Path="Backend/Services/Transactions/Transactions.Application/Transactions.Application.csproj" Id="66a01e07-bea8-408d-9c71-d3aa7c426ca4" />
+    <Project Path="Backend/Services/Transactions/Transactions.Domain/Transactions.Domain.csproj" Id="21f80597-dc42-49b9-b461-a892f3f40d0a" />
+    <Project Path="Backend/Services/Transactions/Transactions.Infrastructure/Transactions.Infrastructure.csproj" Id="da11a19b-1704-44c4-8209-32fb55154143" />
+    <Project Path="Backend/Services/Transactions/Transactions.Test/Transactions.Test.csproj" Id="0799d154-7032-4c0a-963f-b208980bf3aa" />
+  </Folder>
+</Solution>

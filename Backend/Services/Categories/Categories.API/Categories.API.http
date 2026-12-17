@@ -1,0 +1,11 @@
+@Categories.API_HostAddress = http://localhost:5085
+
+GET {{Categories.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Categories.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
