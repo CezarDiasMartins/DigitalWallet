@@ -14,4 +14,9 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Categories.Application\Categories.Application.csproj" />
+    <ProjectReference Include="..\Categories.Infrastructure\Categories.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -51,7 +51,7 @@ Responsável por cadastrar, editar, excluir e consultar categorias.
 
 ### Documents Service
 
-Responsável pelo processamento assíncrono, geração e disponibilização dos comprovantes em PDF. Possui uma API e um Worker pertencentes ao mesmo microsserviço.
+Responsável pelo processamento assíncrono, geração e disponibilização dos comprovantes em PDF.
 
 ## 📂 Estrutura do projeto
 
@@ -76,7 +76,7 @@ DigitalWallet/
 │       │   │   ├── Responses/
 │       │   │   │   ├── GenericDataResponse.cs
 │       │   │   │   ├── GenericNoDataResponse.cs
-│       │   │   │   └── ListPagedResponse.cs
+│       │   │   │   └── GenericListPagedResponse.cs
 │       │   │   ├── Services/
 │       │   │   │   └── Mapper.cs
 │       │   │   └── UseCases/
@@ -125,37 +125,37 @@ DigitalWallet/
 │       │   │   ├── Responses/
 │       │   │   │   ├── GenericDataResponse.cs
 │       │   │   │   ├── GenericNoDataResponse.cs
-│       │   │   │   └── ListPagedResponse.cs
+│       │   │   │   └── GenericListPagedResponse.cs
 │       │   │   ├── Services/
 │       │   │   │   └── Mapper.cs
 │       │   │   └── UseCases/
-│       │   │       └── Categorie
+│       │   │       └── Category
 │       │   │           ├── Commands/
 │       │   │           │   ├── Create/
-│       │   │           │   │   ├── CreateCategorieCommand.cs
-│       │   │           │   │   └── CreateCategorieCommandValidator.cs
+│       │   │           │   │   ├── CreateCategoryCommand.cs
+│       │   │           │   │   └── CreateCategoryCommandValidator.cs
 │       │   │           │   ├── Update/
-│       │   │           │   │   ├── UpdateCategorieCommand.cs
-│       │   │           │   │   └── UpdateCategorieCommandValidator.cs
-│       │   │           │   ├── CategorieCommandBase.cs
-│       │   │           │   └── CategorieCommandBaseValidator.cs
+│       │   │           │   │   ├── UpdateCategoryCommand.cs
+│       │   │           │   │   └── UpdateCategoryCommandValidator.cs
+│       │   │           │   ├── CategoryCommandBase.cs
+│       │   │           │   └── CategoryCommandBaseValidator.cs
 │       │   │           ├── Mapper/
-│       │   │           │   └── CategorieMapper.cs
+│       │   │           │   └── CategoryMapper.cs
 │       │   │           ├── Queries/
 │       │   │           │   ├── Get/
-│       │   │           │   │   ├── GetCategorieByIdQuery.cs
+│       │   │           │   │   ├── GetCategoryByIdQuery.cs
 │       │   │           │   │   └── GetCategoriesQuery.cs
 │       │   │           │   └── List/
 │       │   │           │       └── ListCategoriesQuery.cs
 │       │   │           └── Response/
-│       │   │               └── CategorieResponse.cs
+│       │   │               └── CategoryResponse.cs
 │       │   ├── Categories.Domain/
 │       │   │   └── Entities/
-│       │   │       └── Categorie.cs
+│       │   │       └── Category.cs
 │       │   ├── Categories.Infrastructure/
 │       │   │   ├── Configurations/
-│       │   │   │   └── CategorieConfiguration.cs
-│       │   │   ├── CategorieContext.cs
+│       │   │   │   └── CategoryConfiguration.cs
+│       │   │   ├── CategoryContext.cs
 │       │   │   ├── Migrations/
 │       │   │   └── Repositories/
 │       │   │       └── Repository.cs
@@ -180,13 +180,13 @@ DigitalWallet/
 │       │       │   │   └── listagem/
 │       │       │   │       ├── transaction-listagem.component.html
 │       │       │   │       └── transaction-listagem.component.ts
-│       │       │   └── categorie/
+│       │       │   └── category/
 │       │       │       ├── cadastro/
-│       │       │       │   ├── categorie-cadastro.component.html
-│       │       │       │   └── categorie-cadastro.component.ts
+│       │       │       │   ├── category-cadastro.component.html
+│       │       │       │   └── category-cadastro.component.ts
 │       │       │       └── listagem/
-│       │       │           ├── categorie-listagem.component.html
-│       │       │           └── categorie-listagem.component.ts
+│       │       │           ├── category-listagem.component.html
+│       │       │           └── category-listagem.component.ts
 │       │       └── shared/
 │       │           ├── components/
 │       │           │   ├── crud-page/
