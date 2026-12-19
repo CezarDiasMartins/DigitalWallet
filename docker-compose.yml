@@ -1,0 +1,220 @@
+name: digital-wallet
+
+services:
+
+  # PostgreSQL - Transactions
+  transactions-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: transactions
+      POSTGRES_PASSWORD: transactions
+      POSTGRES_DB: wallet_transactions
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - transactions-data:/var/lib/postgresql/data
+    networks:
+      - transactions-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transactions -d wallet_transactions"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # PostgreSQL - Categories
+  categories-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: categories
+      POSTGRES_PASSWORD: categories
+      POSTGRES_DB: wallet_categories
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - categories-data:/var/lib/postgresql/data
+    networks:
+      - categories-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U categories -d wallet_categories"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # pgAdmin
+  pgadmin:
+    image: dpage/pgadmin4:9
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@digitalwallet.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      - transactions-db
+      - categories-db
+    networks:
+      - transactions-network
+      - categories-network
+
+  # RabbitMQ
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: wallet
+      RABBITMQ_DEFAULT_PASS: wallet
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - wallet-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Transactions Service
+  transactions-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+      args:
+        PROJECT_PATH: Backend/Services/Transactions/Transactions.API/Transactions.API.csproj
+        DLL_NAME: Transactions.API.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=transactions-db;Port=5432;Database=wallet_transactions;Username=transactions;Password=transactions"
+      Services__Categories: http://categories-api:8080
+    depends_on:
+      transactions-db:
+        condition: service_healthy
+    networks:
+      - wallet-network
+      - transactions-network
+
+  # Categories Service
+  categories-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+      args:
+        PROJECT_PATH: Backend/Services/Categories/Categories.API/Categories.API.csproj
+        DLL_NAME: Categories.API.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=categories-db;Port=5432;Database=wallet_categories;Username=categories;Password=categories"
+      Services__Transactions: http://transactions-api:8080
+    depends_on:
+      categories-db:
+        condition: service_healthy
+    networks:
+      - wallet-network
+      - categories-network
+
+  # Documents API
+  documents-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+      args:
+        PROJECT_PATH: Backend/Services/Documents/Documents.API/Documents.API.csproj
+        DLL_NAME: Documents.API.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Services__Transactions: http://transactions-api:8080
+      Services__Categories: http://categories-api:8080
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Username: wallet
+      RabbitMQ__Password: wallet
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - wallet-network
+
+  # Documents Worker
+  documents-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+      args:
+        PROJECT_PATH: Backend/Services/Documents/Documents.Worker/Documents.Worker.csproj
+        DLL_NAME: Documents.Worker.dll
+    environment:
+      DOTNET_ENVIRONMENT: Development
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Port: "5672"
+      RabbitMQ__Username: wallet
+      RabbitMQ__Password: wallet
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - wallet-network
+
+  # API Gateway
+  gateway-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+      args:
+        PROJECT_PATH: Backend/Gateway/ApiGateway/ApiGateway.csproj
+        DLL_NAME: ApiGateway.dll
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+      ReverseProxy__Routes__transactions__ClusterId: transactions
+      ReverseProxy__Routes__transactions__Match__Path: "/api/transaction/{**catch-all}"
+      ReverseProxy__Clusters__transactions__Destinations__api__Address: http://transactions-api:8080
+
+      ReverseProxy__Routes__categories__ClusterId: categories
+      ReverseProxy__Routes__categories__Match__Path: "/api/categorie/{**catch-all}"
+      ReverseProxy__Clusters__categories__Destinations__api__Address: http://categories-api:8080
+
+      ReverseProxy__Routes__documents__ClusterId: documents
+      ReverseProxy__Routes__documents__Match__Path: "/api/document/{**catch-all}"
+      ReverseProxy__Clusters__documents__Destinations__api__Address: http://documents-api:8080
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - transactions-api
+      - categories-api
+      - documents-api
+    networks:
+      - wallet-network
+
+  # Angular
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend
+    ports:
+      - "127.0.0.1:4200:80"
+    depends_on:
+      - gateway-api
+    networks:
+      - wallet-network
+
+# Redes
+networks:
+  wallet-network:
+  transactions-network:
+  categories-network:
+
+# Volumes
+volumes:
+  transactions-data:
+  categories-data:
+  rabbitmq-data:
+  pgadmin-data:

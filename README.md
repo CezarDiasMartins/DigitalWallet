@@ -17,7 +17,7 @@ O foco do projeto não é a complexidade das regras de negócio, mas a aplicaç�
 | Aplicação | MediatR, FluentValidation, Mapster |
 | Persistência | PostgreSQL, pgAdmin, Entity Framework Core, Migrations |
 | Documentação e PDF | Swagger/OpenAPI, QuestPDF |
-| Infraestrutura | Docker, Docker Compose |
+| Infraestrutura | Docker, Docker Compose, Nginx |
 | Testes | Testes unitários, NUnit |
 
 ## 🏗️ Arquitetura
@@ -26,7 +26,7 @@ O foco do projeto não é a complexidade das regras de negócio, mas a aplicaç�
   <img src="arquitetura.webp" alt="Arquitetura do Digital Wallet" width="900" />
 </div>
 
-O Angular não conhecerá os endereços dos microsserviços. Todas as requisições externas serão realizadas através do API Gateway.
+O Angular não conhecerá os endereços dos microsserviços. O Nginx disponibiliza os arquivos compilados do Angular e encaminha as requisições de `/api/` ao API Gateway (YARP), que direciona cada requisição ao microsserviço responsável.
 
 - **Comunicação síncrona:** HTTP.
 - **Comunicação assíncrona:** RabbitMQ para geração de documentos.
@@ -53,6 +53,38 @@ Responsável por cadastrar, editar, excluir e consultar categorias.
 
 Responsável pelo processamento assíncrono, geração e disponibilização dos comprovantes em PDF.
 
+## 🐳 Execução com Docker
+
+### Pré-requisitos
+
+- Docker Desktop instalado e em execução.
+- `Dockerfile` e `docker-compose.yml` na raiz do repositório.
+
+### Subir toda a aplicação
+
+**Sempre execute o comando abaixo na raiz do projeto para construir/reconstruir as imagens e iniciar toda a aplicação e sua infraestrutura:**
+
+```bash
+docker compose up -d --build
+```
+
+São iniciados 10 containers: Angular/Nginx, API Gateway, Transactions.API, Categories.API, Documents.API, Documents.Worker, RabbitMQ, dois PostgreSQL e pgAdmin.
+
+### Endereços e credenciais locais
+
+| Serviço | Endereço | Usuário | Senha |
+| --- | --- | --- | --- |
+| Digital Wallet (Angular) | http://localhost:4200 | — | — |
+| API Gateway | http://localhost:8080 | — | — |
+| Transactions (via Gateway) | http://localhost:8080/api/transaction | — | — |
+| Categories (via Gateway) | http://localhost:8080/api/categorie | — | — |
+| Documents (via Gateway) | `http://localhost:8080/api/document/{id}/download` | — | — |
+| pgAdmin | http://localhost:5050 | `admin@digitalwallet.com` | `admin` |
+| RabbitMQ Management | http://localhost:15672 | `wallet` | `wallet` |
+| RabbitMQ AMQP | `localhost:5672` | `wallet` | `wallet` |
+| PostgreSQL Transactions | `localhost:5433` | `transactions` | `transactions` |
+| PostgreSQL Categories | `localhost:5434` | `categories` | `categories` |
+
 ## 📂 Estrutura do projeto
 
 <details>
@@ -60,8 +92,10 @@ Responsável pelo processamento assíncrono, geração e disponibilização dos 
 
 ```text
 DigitalWallet/
-├── back/
-│   └── services/
+├── Backend/
+│   ├── Gateway/
+│   │   └── ApiGateway/
+│   └── Services/
 │       ├── Transactions/
 │       │   ├── Transactions.API/
 │       │   │   ├── Controllers/
@@ -168,7 +202,7 @@ DigitalWallet/
 │           │       └── ExceptionHandlingMiddleware.cs
 │           ├── Documents.Worker/
 │           └── Documents.Test/
-├── front/
+├── Frontend/
 │   └── src/
 │       ├── app/
 │       │   └── modules/
@@ -251,6 +285,7 @@ DigitalWallet/
 ├── .gitignore
 ├── README.md
 ├── DigitalWallet.slnx
+├── Dockerfile
 └── docker-compose.yml
 ```
 </details>
