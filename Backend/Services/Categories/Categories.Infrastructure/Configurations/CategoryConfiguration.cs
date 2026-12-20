@@ -19,8 +19,7 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
             .IsRequired();
 
         builder.Property(x => x.Type)
-            .HasConversion<string>()
-            .HasColumnType("char(1)")
+            .HasComment("E - Entrada; S - saída")
             .IsRequired();
 
         builder.Property(x => x.CreatedAt)
