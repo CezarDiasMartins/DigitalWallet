@@ -178,7 +178,7 @@ services:
       ReverseProxy__Clusters__transactions__Destinations__api__Address: http://transactions-api:8080
 
       ReverseProxy__Routes__categories__ClusterId: categories
-      ReverseProxy__Routes__categories__Match__Path: "/api/categorie/{**catch-all}"
+      ReverseProxy__Routes__categories__Match__Path: "/api/category/{**catch-all}"
       ReverseProxy__Clusters__categories__Destinations__api__Address: http://categories-api:8080
 
       ReverseProxy__Routes__documents__ClusterId: documents
