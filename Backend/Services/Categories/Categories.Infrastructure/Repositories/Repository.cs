@@ -1,0 +1,70 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Categories.Application.Interfaces;
+using Categories.Infrastructure.Context;
+
+namespace Categories.Infrastructure.Repositories;
+
+public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
+{
+    private readonly CategoriesDbContext _context;
+    private readonly DbSet<TEntity> _dbSet;
+
+    public Repository(CategoriesDbContext context)
+    {
+        _context = context;
+        _dbSet = context.Set<TEntity>();
+    }
+
+    public async Task<TEntity?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return await _dbSet.FindAsync([id], cancellationToken);
+    }
+
+    public async Task<List<TEntity>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return await _dbSet
+            .AsNoTracking() // O EF retorna as entidades sem acompanhá-las, reduzindo custos
+            .ToListAsync(cancellationToken);
+    }
+
+    public void Add(TEntity entity)
+    {
+        _dbSet.Add(entity);
+    }
+
+    public void Update(TEntity entity)
+    {
+        _dbSet.Update(entity);
+    }
+
+    public void Delete(TEntity entity)
+    {
+        _dbSet.Remove(entity);
+    }
+
+    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        return _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<(List<TEntity> Data, int TotalData)> GetPagedAsync(int page, int quantityData, CancellationToken cancellationToken = default)
+    {
+        if (page <= 0)
+            throw new ArgumentOutOfRangeException(nameof(page), "A página deve ser maior que zero.");
+
+        if (quantityData <= 0)
+            throw new ArgumentOutOfRangeException(nameof(quantityData), "A quantidade por página deve ser maior que zero.");
+
+        var skip = checked((page - 1) * quantityData);
+        var query = _dbSet.AsNoTracking(); // O EF retorna as entidades sem acompanhá-las, reduzindo custos
+        var totalData = await query.CountAsync(cancellationToken);
+
+        var data = await query
+            .OrderBy(entity => EF.Property<int>(entity, "Id"))
+            .Skip(skip)
+            .Take(quantityData)
+            .ToListAsync(cancellationToken);
+
+        return (data, totalData);
+    }
+}
