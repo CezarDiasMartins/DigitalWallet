@@ -11,8 +11,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Transactions\Transactions.Application\Transactions.Application.csproj" />
-    <ProjectReference Include="..\..\Transactions\Transactions.Domain\Transactions.Domain.csproj" />
+    <ProjectReference Include="..\Categories.Application\Categories.Application.csproj" />
+    <ProjectReference Include="..\Categories.Domain\Categories.Domain.csproj" />
   </ItemGroup>
 
 </Project>
