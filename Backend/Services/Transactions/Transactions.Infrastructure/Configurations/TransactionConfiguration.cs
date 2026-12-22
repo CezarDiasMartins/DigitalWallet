@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Transactions.Domain.Entities;
 
 namespace Transactions.Infrastructure.Configurations;
 

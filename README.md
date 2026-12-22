@@ -77,7 +77,7 @@ São iniciados 10 containers: Angular/Nginx, API Gateway, Transactions.API, Cate
 | Digital Wallet (Angular) | http://localhost:4200 | — | — |
 | API Gateway | http://localhost:8080 | — | — |
 | Transactions (via Gateway) | http://localhost:8080/api/transaction | — | — |
-| Categories (via Gateway) | http://localhost:8080/api/categorie | — | — |
+| Categories (via Gateway) | http://localhost:8080/api/category | — | — |
 | Documents (via Gateway) | `http://localhost:8080/api/document/{id}/download` | — | — |
 | pgAdmin | http://localhost:5050 | `admin@digitalwallet.com` | `admin` |
 | RabbitMQ Management | http://localhost:15672 | `wallet` | `wallet` |
