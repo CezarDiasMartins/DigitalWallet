@@ -49,13 +49,13 @@ public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
 
     public async Task<(List<TEntity> Data, int TotalData)> GetPagedAsync(int page, int quantityData, CancellationToken cancellationToken = default)
     {
-        if (page <= 0)
-            throw new ArgumentOutOfRangeException(nameof(page), "A página deve ser maior que zero.");
+        if (page < 0)
+            throw new ArgumentOutOfRangeException(nameof(page), "A página deve ser maior ou igual a zero.");
 
         if (quantityData <= 0)
             throw new ArgumentOutOfRangeException(nameof(quantityData), "A quantidade por página deve ser maior que zero.");
 
-        var skip = checked((page - 1) * quantityData);
+        var skip = checked(page * quantityData);
         var query = _dbSet.AsNoTracking(); // O EF retorna as entidades sem acompanhá-las, reduzindo custos
         var totalData = await query.CountAsync(cancellationToken);
 

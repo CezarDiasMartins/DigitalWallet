@@ -103,7 +103,6 @@ DigitalWallet/
 │       │   │   └── Middleware/
 │       │   │       └── ExceptionHandlingMiddleware.cs
 │       │   ├── Transactions.Application/
-│       │   │   ├── Enums/
 │       │   │   ├── Interfaces/
 │       │   │   │   ├── IMapper.cs
 │       │   │   │   └── IRepository.cs
@@ -112,9 +111,11 @@ DigitalWallet/
 │       │   │   │   ├── GenericNoDataResponse.cs
 │       │   │   │   └── GenericListPagedResponse.cs
 │       │   │   ├── Services/
-│       │   │   │   └── Mapper.cs
+│       │   │   │   ├── DependencyInjection.cs
+│       │   │   │   ├── Mapper.cs
+│       │   │   │   └── ValidationBehavior.cs
 │       │   │   └── UseCases/
-│       │   │       └── Transaction
+│       │   │       └── Transactions/
 │       │   │           ├── Commands/
 │       │   │           │   ├── Create/
 │       │   │           │   │   ├── CreateTransactionCommand.cs
@@ -122,6 +123,9 @@ DigitalWallet/
 │       │   │           │   ├── Update/
 │       │   │           │   │   ├── UpdateTransactionCommand.cs
 │       │   │           │   │   └── UpdateTransactionCommandValidator.cs
+│       │   │           │   ├── Delete/
+│       │   │           │   │   ├── DeleteTransactionCommand.cs
+│       │   │           │   │   └── DeleteTransactionCommandValidator.cs
 │       │   │           │   ├── TransactionCommandBase.cs
 │       │   │           │   └── TransactionCommandBaseValidator.cs
 │       │   │           ├── Mapper/
@@ -129,10 +133,13 @@ DigitalWallet/
 │       │   │           ├── Queries/
 │       │   │           │   ├── Get/
 │       │   │           │   │   ├── GetTransactionByIdQuery.cs
+│       │   │           │   │   └── GetTransactionByIdQueryValidator.cs
+│       │   │           │   ├── GetAll/
 │       │   │           │   │   └── GetTransactionsQuery.cs
 │       │   │           │   └── List/
-│       │   │           │       └── ListTransactionsQuery.cs
-│       │   │           └── Response/
+│       │   │           │       ├── ListTransactionsQuery.cs
+│       │   │           │       └── ListTransactionsQueryValidator.cs
+│       │   │           └── Responses/
 │       │   │               └── TransactionResponse.cs
 │       │   ├── Transactions.Domain/
 │       │   │   └── Entities/
@@ -140,7 +147,9 @@ DigitalWallet/
 │       │   ├── Transactions.Infrastructure/
 │       │   │   ├── Configurations/
 │       │   │   │   └── TransactionConfiguration.cs
-│       │   │   ├── TransactionContext.cs
+│       │   │   ├── Context/
+│       │   │   │   └── TransactionsDbContext.cs
+│       │   │   ├── DependencyInjection.cs
 │       │   │   ├── Migrations/
 │       │   │   └── Repositories/
 │       │   │       └── Repository.cs
@@ -152,7 +161,6 @@ DigitalWallet/
 │       │   │   └── Middleware/
 │       │   │       └── ExceptionHandlingMiddleware.cs
 │       │   ├── Categories.Application/
-│       │   │   ├── Enums/
 │       │   │   ├── Interfaces/
 │       │   │   │   ├── IMapper.cs
 │       │   │   │   └── IRepository.cs
@@ -161,9 +169,11 @@ DigitalWallet/
 │       │   │   │   ├── GenericNoDataResponse.cs
 │       │   │   │   └── GenericListPagedResponse.cs
 │       │   │   ├── Services/
-│       │   │   │   └── Mapper.cs
+│       │   │   │   ├── DependencyInjection.cs
+│       │   │   │   ├── Mapper.cs
+│       │   │   │   └── ValidationBehavior.cs
 │       │   │   └── UseCases/
-│       │   │       └── Category
+│       │   │       └── Categories/
 │       │   │           ├── Commands/
 │       │   │           │   ├── Create/
 │       │   │           │   │   ├── CreateCategoryCommand.cs
@@ -171,6 +181,9 @@ DigitalWallet/
 │       │   │           │   ├── Update/
 │       │   │           │   │   ├── UpdateCategoryCommand.cs
 │       │   │           │   │   └── UpdateCategoryCommandValidator.cs
+│       │   │           │   ├── Delete/
+│       │   │           │   │   ├── DeleteCategoryCommand.cs
+│       │   │           │   │   └── DeleteCategoryCommandValidator.cs
 │       │   │           │   ├── CategoryCommandBase.cs
 │       │   │           │   └── CategoryCommandBaseValidator.cs
 │       │   │           ├── Mapper/
@@ -178,10 +191,13 @@ DigitalWallet/
 │       │   │           ├── Queries/
 │       │   │           │   ├── Get/
 │       │   │           │   │   ├── GetCategoryByIdQuery.cs
+│       │   │           │   │   └── GetCategoryByIdQueryValidator.cs
+│       │   │           │   ├── GetAll/
 │       │   │           │   │   └── GetCategoriesQuery.cs
 │       │   │           │   └── List/
-│       │   │           │       └── ListCategoriesQuery.cs
-│       │   │           └── Response/
+│       │   │           │       ├── ListCategoriesQuery.cs
+│       │   │           │       └── ListCategoriesQueryValidator.cs
+│       │   │           └── Responses/
 │       │   │               └── CategoryResponse.cs
 │       │   ├── Categories.Domain/
 │       │   │   └── Entities/
@@ -189,7 +205,9 @@ DigitalWallet/
 │       │   ├── Categories.Infrastructure/
 │       │   │   ├── Configurations/
 │       │   │   │   └── CategoryConfiguration.cs
-│       │   │   ├── CategoryContext.cs
+│       │   │   ├── Context/
+│       │   │   │   └── CategoriesDbContext.cs
+│       │   │   ├── DependencyInjection.cs
 │       │   │   ├── Migrations/
 │       │   │   └── Repositories/
 │       │   │       └── Repository.cs
