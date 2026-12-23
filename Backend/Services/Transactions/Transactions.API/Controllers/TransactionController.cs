@@ -5,8 +5,9 @@ using Transactions.Application.UseCases.Transactions.Commands.Update;
 using Transactions.Application.UseCases.Transactions.Queries.Get;
 using Transactions.Application.UseCases.Transactions.Queries.GetAll;
 using Transactions.Application.UseCases.Transactions.Queries.List;
-using Transactions.Application.UseCases.Transactions.Responses;
 using Transactions.Application.UseCases.Transactions.Queries.ExistsByCategory;
+using Transactions.Application.UseCases.Transactions.Queries.GetSaldo;
+using Transactions.Application.UseCases.Transactions.Responses;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -63,5 +64,11 @@ public sealed class TransactionController(ISender sender) : ControllerBase
     public async Task<ActionResult<bool>> ExistsByCategory([FromRoute] int categoryId, CancellationToken cancellationToken)
     {
         return Ok(await sender.Send(new ExistsByCategoryQuery(categoryId), cancellationToken));
+    }
+
+    [HttpGet("saldo")]
+    public async Task<ActionResult<decimal>> GetSaldo(CancellationToken cancellationToken)
+    {
+        return Ok(await sender.Send(new GetSaldoQuery(), cancellationToken));
     }
 }

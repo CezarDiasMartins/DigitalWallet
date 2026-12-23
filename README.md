@@ -13,7 +13,7 @@ O foco do projeto não é a complexidade das regras de negócio, mas a aplicaç�
 | Front-end | Angular v22 |
 | Back-end | C# 15, .NET 11 |
 | Arquitetura | Microsserviços, API Gateway, YARP, CQRS |
-| Mensageria | RabbitMQ, MassTransit, Message Bus, Event Bus |
+| Mensageria | RabbitMQ, MassTransit, Request/Response |
 | Aplicação | MediatR, FluentValidation, Mapster |
 | Persistência | PostgreSQL, pgAdmin, Entity Framework Core, Migrations |
 | Documentação e PDF | Swagger/OpenAPI, QuestPDF |
@@ -78,7 +78,7 @@ São iniciados 10 containers: Angular/Nginx, API Gateway, Transactions.API, Cate
 | API Gateway | http://localhost:8080 | — | — |
 | Transactions (via Gateway) | http://localhost:8080/api/transaction | — | — |
 | Categories (via Gateway) | http://localhost:8080/api/category | — | — |
-| Documents (via Gateway) | `http://localhost:8080/api/document/{id}/download` | — | — |
+| Documents (via Gateway) | `http://localhost:8080/api/document/{transactionId}/download` | — | — |
 | pgAdmin | http://localhost:5050 | `admin@digitalwallet.com` | `admin` |
 | RabbitMQ Management | http://localhost:15672 | `wallet` | `wallet` |
 | RabbitMQ AMQP | `localhost:5672` | `wallet` | `wallet` |
@@ -136,9 +136,11 @@ DigitalWallet/
 │       │   │           │   │   └── GetTransactionByIdQueryValidator.cs
 │       │   │           │   ├── GetAll/
 │       │   │           │   │   └── GetTransactionsQuery.cs
-│       │   │           │   └── List/
-│       │   │           │       ├── ListTransactionsQuery.cs
-│       │   │           │       └── ListTransactionsQueryValidator.cs
+│       │   │           │   ├── List/
+│       │   │           │   │   ├── ListTransactionsQuery.cs
+│       │   │           │   │   └── ListTransactionsQueryValidator.cs
+│       │   │           │   └── GetSaldo/
+│       │   │           │       └── GetSaldoQuery.cs
 │       │   │           └── Responses/
 │       │   │               └── TransactionResponse.cs
 │       │   ├── Transactions.Domain/
