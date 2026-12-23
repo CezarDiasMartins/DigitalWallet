@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Categories.Application.Interfaces;
 using Categories.Infrastructure.Context;
+using System.Linq.Expressions;
 
 namespace Categories.Infrastructure.Repositories;
 
@@ -25,6 +26,11 @@ public class Repository<TEntity> : IRepository<TEntity> where TEntity : class
         return await _dbSet
             .AsNoTracking() // O EF retorna as entidades sem acompanhá-las, reduzindo custos
             .ToListAsync(cancellationToken);
+    }
+
+    public Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken cancellationToken)
+    {
+        return _dbSet.AnyAsync(predicate, cancellationToken);
     }
 
     public void Add(TEntity entity)

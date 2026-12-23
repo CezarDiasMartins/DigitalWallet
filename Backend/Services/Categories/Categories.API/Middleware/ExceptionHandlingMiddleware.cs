@@ -1,3 +1,4 @@
+using Categories.Application.Exceptions;
 using FluentValidation;
 using Categories.Application.Responses;
 
@@ -29,6 +30,12 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
                 KeyNotFoundException => (
                     StatusCodes.Status404NotFound,
                     new List<string> { exception.Message }),
+
+                ConflictException => (StatusCodes.Status409Conflict, new List<string> { exception.Message }),
+
+                HttpRequestException => (
+                    StatusCodes.Status503ServiceUnavailable,
+                    new List<string> { "Serviço de transações indisponível." }),
 
                 _ => (
                     StatusCodes.Status500InternalServerError,

@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using Transactions.Application.Responses;
 
 namespace Transactions.API.Middleware;
@@ -29,6 +29,10 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
                 KeyNotFoundException => (
                     StatusCodes.Status404NotFound,
                     new List<string> { exception.Message }),
+
+                HttpRequestException => (
+                    StatusCodes.Status503ServiceUnavailable,
+                    new List<string> { "Serviço de categorias indisponível." }),
 
                 _ => (
                     StatusCodes.Status500InternalServerError,

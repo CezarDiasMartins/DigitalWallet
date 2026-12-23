@@ -6,6 +6,7 @@ using Transactions.Application.UseCases.Transactions.Queries.Get;
 using Transactions.Application.UseCases.Transactions.Queries.GetAll;
 using Transactions.Application.UseCases.Transactions.Queries.List;
 using Transactions.Application.UseCases.Transactions.Responses;
+using Transactions.Application.UseCases.Transactions.Queries.ExistsByCategory;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -56,5 +57,11 @@ public sealed class TransactionController(ISender sender) : ControllerBase
     {
         var response = await sender.Send(new DeleteTransactionCommand { Id = id }, cancellationToken);
         return Ok(response);
+    }
+
+    [HttpGet("/internal/transactions/category/{categoryId:int}/exists")]
+    public async Task<ActionResult<bool>> ExistsByCategory([FromRoute] int categoryId, CancellationToken cancellationToken)
+    {
+        return Ok(await sender.Send(new ExistsByCategoryQuery(categoryId), cancellationToken));
     }
 }

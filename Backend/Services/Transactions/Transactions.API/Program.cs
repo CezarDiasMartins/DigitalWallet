@@ -1,6 +1,8 @@
 using Transactions.API.Middleware;
 using Transactions.Application.Services;
+using Transactions.Application.Interfaces;
 using Transactions.Infrastructure;
+using Transactions.Infrastructure.Clients;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,11 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddHttpClient<ICategoryServiceClient, CategoryServiceClient>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["Services:Categories"]!);
+    client.Timeout = TimeSpan.FromSeconds(5);
+});
 
 var app = builder.Build();
 

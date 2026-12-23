@@ -1,4 +1,4 @@
-﻿using Categories.Application.Responses;
+using Categories.Application.Responses;
 using Categories.Application.UseCases.Categories.Commands.Create;
 using Categories.Application.UseCases.Categories.Commands.Delete;
 using Categories.Application.UseCases.Categories.Commands.Update;
@@ -6,6 +6,7 @@ using Categories.Application.UseCases.Categories.Queries.Get;
 using Categories.Application.UseCases.Categories.Queries.GetAll;
 using Categories.Application.UseCases.Categories.Queries.List;
 using Categories.Application.UseCases.Categories.Responses;
+using Categories.Application.UseCases.Categories.Queries.CategoryExists;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -56,5 +57,11 @@ public sealed class CategoryController(ISender sender) : ControllerBase
     {
         var response = await sender.Send(new DeleteCategoryCommand { Id = id }, cancellationToken);
         return Ok(response);
+    }
+
+    [HttpGet("/internal/categories/{categoryId:int}/exists")]
+    public async Task<ActionResult<bool>> CategoryExists([FromRoute] int categoryId, CancellationToken cancellationToken)
+    {
+        return Ok(await sender.Send(new CategoryExistsQuery(categoryId), cancellationToken));
     }
 }
