@@ -5,7 +5,7 @@ Accept: application/json
 
 ###
 
-GET {{Transactions.API_HostAddress}}/weatherforecast/
+GET {{Transactions.API_HostAddress}}/api/transaction/saldo
 Accept: application/json
 
 ###

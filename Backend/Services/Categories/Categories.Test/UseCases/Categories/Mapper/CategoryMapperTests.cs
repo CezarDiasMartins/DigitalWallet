@@ -14,7 +14,7 @@ public class CategoryMapperTests
         var entity = new Category { Id = 1, Name = "Original", Type = "E", CreatedAt = createdAt, UpdatedAt = updatedAt };
         var mapper = TestMapper.Create();
 
-        mapper.Map(new UpdateCategoryCommand { Id = 99, Name = " Atualizada ", Type = "S" }, entity);
+        mapper.Map(new UpdateCategoryCommand { Id = 99, Name = " Atualizada " }, entity);
 
         Assert.Multiple(() =>
         {

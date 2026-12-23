@@ -11,6 +11,7 @@
     <Project Path="Backend/Services/Categories/Categories.Test/Categories.Test.csproj" Id="1f3c2653-bd9e-4778-a68c-87d1bd4e1aa7" />
   </Folder>
   <Folder Name="/Services/Documents/">
+    <Project Path="Backend/Services/Documents/Documents.Shared/Documents.Shared.csproj" />
     <Project Path="Backend/Services/Documents/Documents.API/Documents.API.csproj" Id="6021820c-540f-41d7-85be-d29067460811" />
     <Project Path="Backend/Services/Documents/Documents.Test/Documents.Test.csproj" Id="96014c9d-4e01-4df0-b686-44cec53c8f82" />
     <Project Path="Backend/Services/Documents/Documents.Worker/Documents.Worker.csproj" Id="20572f2e-3a65-4174-8ac8-de27c88feedd" />

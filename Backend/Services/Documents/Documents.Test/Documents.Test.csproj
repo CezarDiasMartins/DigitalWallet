@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -19,4 +19,8 @@
     <Using Include="NUnit.Framework" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Documents.API\Documents.API.csproj" />
+    <ProjectReference Include="..\Documents.Worker\Documents.Worker.csproj" />
+  </ItemGroup>
 </Project>

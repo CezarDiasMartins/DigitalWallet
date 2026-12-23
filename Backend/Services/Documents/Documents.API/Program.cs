@@ -1,23 +1,30 @@
+using Documents.API.Receipts;
+using Documents.Shared;
+using FluentValidation;
+using MassTransit;
+
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+builder.Services.AddMediatR(config => config.RegisterServicesFromAssemblyContaining<RequestReceiptCommand>());
+builder.Services.AddValidatorsFromAssemblyContaining<RequestReceiptCommandValidator>();
+builder.Services.AddReceipts(builder.Configuration, bus =>
 {
-    app.MapOpenApi();
+    bus.AddRequestClient<GenerateReceipt>(new Uri($"queue:{GenerateReceipt.Queue}"), RequestTimeout.After(s: 15));
+});
+
+foreach (var service in new[] { "Transactions", "Categories" })
+{
+    builder.Services.AddHttpClient(service, client =>
+    {
+        client.BaseAddress = new Uri(builder.Configuration[$"Services:{service}"]!);
+        client.Timeout = TimeSpan.FromSeconds(5);
+    });
 }
 
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
+var app = builder.Build();
+if (app.Environment.IsDevelopment())
+    app.MapOpenApi();
 
 app.MapControllers();
-
 app.Run();

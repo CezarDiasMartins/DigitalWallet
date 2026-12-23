@@ -9,9 +9,5 @@ public abstract class CategoryCommandBaseValidator<TCommand> : AbstractValidator
         RuleFor(x => x.Name)
             .NotEmpty()
             .MaximumLength(100);
-
-        RuleFor(x => x.Type)
-            .Must(type => type is "E" or "S")
-            .WithMessage("O tipo deve ser E (entrada) ou S (saída).");
     }
 }

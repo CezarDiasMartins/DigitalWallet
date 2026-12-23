@@ -1,17 +1,13 @@
-namespace Documents.Worker
+using Documents.Shared;
+using MassTransit;
+
+namespace Documents.Worker;
+
+public sealed class Worker : IConsumer<GenerateReceipt>
 {
-    public class Worker(ILogger<Worker> logger) : BackgroundService
+    public Task Consume(ConsumeContext<GenerateReceipt> context)
     {
-        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
-        {
-            while (!stoppingToken.IsCancellationRequested)
-            {
-                if (logger.IsEnabled(LogLevel.Information))
-                {
-                    logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
-                }
-                await Task.Delay(1000, stoppingToken);
-            }
-        }
+        var pdf = ReceiptPdf.Generate(context.Message);
+        return context.RespondAsync(new ReceiptGenerated(pdf));
     }
 }

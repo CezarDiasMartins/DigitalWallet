@@ -17,8 +17,7 @@ public sealed class CategoryMapper : IRegister
 
         config.NewConfig<UpdateCategoryCommand, Category>()
             .IgnoreNonMapped(true)
-            .Map(d => d.Name, s => s.Name.Trim())
-            .Map(d => d.Type, s => s.Type);
+            .Map(d => d.Name, s => s.Name.Trim());
 
         config.NewConfig<Category, CategoryResponse>();
     }
