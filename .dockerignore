@@ -1,0 +1,14 @@
+.git
+.vs
+**/bin
+**/obj
+**/*.user
+**/TestResults
+**/*.Test
+**/node_modules
+**/.angular
+**/dist
+**/.env*
+**/*.Local.json
+**/appsettings.Secrets.json
+**/secrets.json

@@ -1,11 +1,28 @@
-@ApiGateway_HostAddress = http://localhost:5015
+@gateway = http://localhost:8080
+@categoryId = 1
+@transactionId = 1
 
-GET {{ApiGateway_HostAddress}}/openapi/v1.json
-Accept: application/json
+### Criar categoria de entrada
+POST {{gateway}}/api/category
+Content-Type: application/json
 
-###
+{ "name": "Salário", "type": "E" }
 
-GET {{ApiGateway_HostAddress}}/weatherforecast/
-Accept: application/json
+### Consultar o ID da categoria
+GET {{gateway}}/api/category
 
-###
+### Criar movimentação
+POST {{gateway}}/api/transaction
+Content-Type: application/json
+
+{ "title": "Pagamento mensal", "value": 2500.00, "categoryId": {{categoryId}} }
+
+### Consultar o ID da movimentação
+GET {{gateway}}/api/transaction
+
+### Consultar saldo
+GET {{gateway}}/api/transaction/saldo
+
+### Baixar comprovante
+GET {{gateway}}/api/document/{{transactionId}}/download
+Accept: application/pdf

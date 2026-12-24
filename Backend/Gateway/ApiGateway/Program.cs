@@ -1,23 +1,21 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+var origins = builder.Configuration.GetRequiredSection("Cors:AllowedOrigins").Get<string[]>()!;
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
+    .WithOrigins(origins)
+    .WithMethods("GET", "POST", "PUT", "DELETE")
+    .AllowAnyHeader()
+    .WithExposedHeaders("Content-Disposition")));
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.AddReverseProxy().LoadFromConfig(builder.Configuration.GetRequiredSection("ReverseProxy"));
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseCors();
+app.MapReverseProxy();
 app.Run();
+
+public partial class Program;

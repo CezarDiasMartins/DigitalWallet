@@ -5,7 +5,7 @@ Accept: application/json
 
 ###
 
-GET {{Categories.API_HostAddress}}/weatherforecast/
+GET {{Categories.API_HostAddress}}/api/category
 Accept: application/json
 
 ###

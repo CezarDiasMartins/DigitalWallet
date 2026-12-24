@@ -16,7 +16,7 @@ services:
     networks:
       - transactions-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U transactions -d wallet_transactions"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U transactions -d wallet_transactions"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -35,7 +35,7 @@ services:
     networks:
       - categories-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U categories -d wallet_categories"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U categories -d wallet_categories"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -72,7 +72,7 @@ services:
     networks:
       - wallet-network
     healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_protocol_listener", "amqp"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -172,17 +172,8 @@ services:
         DLL_NAME: ApiGateway.dll
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-
-      ReverseProxy__Routes__transactions__ClusterId: transactions
-      ReverseProxy__Routes__transactions__Match__Path: "/api/transaction/{**catch-all}"
       ReverseProxy__Clusters__transactions__Destinations__api__Address: http://transactions-api:8080
-
-      ReverseProxy__Routes__categories__ClusterId: categories
-      ReverseProxy__Routes__categories__Match__Path: "/api/category/{**catch-all}"
       ReverseProxy__Clusters__categories__Destinations__api__Address: http://categories-api:8080
-
-      ReverseProxy__Routes__documents__ClusterId: documents
-      ReverseProxy__Routes__documents__Match__Path: "/api/document/{**catch-all}"
       ReverseProxy__Clusters__documents__Destinations__api__Address: http://documents-api:8080
     ports:
       - "127.0.0.1:8080:8080"

@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Gateway/">
     <Project Path="Backend/Gateway/ApiGateway/ApiGateway.csproj" Id="2e837bdc-098b-4952-9523-6c48ee8948ff" />
+    <Project Path="Backend/Gateway/ApiGateway.Test/ApiGateway.Test.csproj" />
   </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Categories/">

@@ -94,7 +94,8 @@ São iniciados 10 containers: Angular/Nginx, API Gateway, Transactions.API, Cate
 DigitalWallet/
 ├── Backend/
 │   ├── Gateway/
-│   │   └── ApiGateway/
+│   │   ├── ApiGateway/
+│   │   └── ApiGateway.Test/
 │   └── Services/
 │       ├── Transactions/
 │       │   ├── Transactions.API/

@@ -1,8 +1,10 @@
+using Microsoft.EntityFrameworkCore;
 using Categories.API.Middleware;
 using Categories.Application.Services;
 using Categories.Application.Interfaces;
 using Categories.Infrastructure;
 using Categories.Infrastructure.Clients;
+using Categories.Infrastructure.Context;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +23,12 @@ builder.Services.AddHttpClient<ITransactionServiceClient, TransactionServiceClie
 });
 
 var app = builder.Build();
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<CategoriesDbContext>();
+    await db.Database.MigrateAsync();
+}
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
