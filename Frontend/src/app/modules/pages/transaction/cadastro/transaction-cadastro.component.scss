@@ -1,0 +1,43 @@
+@use '../../../shared/cadastro';
+
+.transaction-fields {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  @media (min-width: 640px) {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f5f7fb;
+  strong {
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media print {
+  .back,
+  .toolbar,
+  app-notice {
+    display: none;
+  }
+  .record {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .summary {
+    border: 1px solid var(--border);
+  }
+}

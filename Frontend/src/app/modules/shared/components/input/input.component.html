@@ -1,0 +1,18 @@
+<label>
+  {{ label() }}
+  <input
+    #field
+    class="control"
+    [type]="type()"
+    [placeholder]="placeholder()"
+    [attr.maxlength]="maxLength()"
+    [attr.aria-invalid]="!!error()"
+    [disabled]="disabled()"
+    [value]="value() ?? ''"
+    (input)="update(field.value)"
+    (blur)="onTouched()"
+  />
+  @if (error() || hint()) {
+    <small [class.error]="error()">{{ error() || hint() }}</small>
+  }
+</label>

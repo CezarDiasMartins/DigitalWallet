@@ -224,89 +224,49 @@ DigitalWallet/
 │           ├── Documents.Worker/
 │           └── Documents.Test/
 ├── Frontend/
-│   └── src/
-│       ├── app/
-│       │   └── modules/
-│       │       ├── pages/
-│       │       │   ├── transaction/
-│       │       │   │   ├── cadastro/
-│       │       │   │   │   ├── transaction-cadastro.component.html
-│       │       │   │   │   └── transaction-cadastro.component.ts
-│       │       │   │   └── listagem/
-│       │       │   │       ├── transaction-listagem.component.html
-│       │       │   │       └── transaction-listagem.component.ts
-│       │       │   └── category/
-│       │       │       ├── cadastro/
-│       │       │       │   ├── category-cadastro.component.html
-│       │       │       │   └── category-cadastro.component.ts
-│       │       │       └── listagem/
-│       │       │           ├── category-listagem.component.html
-│       │       │           └── category-listagem.component.ts
-│       │       └── shared/
-│       │           ├── components/
-│       │           │   ├── crud-page/
-│       │           │   │   ├── structure/
-│       │           │   │   │   ├── crud-page.controll.ts
-│       │           │   │   │   ├── crud-page.factory.ts
-│       │           │   │   │   └── crud-page.type.ts
-│       │           │   │   ├── crud-page.component.html
-│       │           │   │   ├── crud-page.component.scss
-│       │           │   │   └── crud-page.component.ts
-│       │           │   ├── input/
-│       │           │   │   ├── structure/
-│       │           │   │   │   ├── input.controll.ts
-│       │           │   │   │   ├── input.factory.ts
-│       │           │   │   │   └── input.type.ts
-│       │           │   │   ├── input.component.html
-│       │           │   │   ├── input.component.scss
-│       │           │   │   └── input.component.ts
-│       │           │   ├── input-number/
-│       │           │   │   ├── structure/
-│       │           │   │   │   ├── input-number.controll.ts
-│       │           │   │   │   ├── input-number.factory.ts
-│       │           │   │   │   └── input-number.type.ts
-│       │           │   │   ├── input-number.component.html
-│       │           │   │   ├── input-number.component.scss
-│       │           │   │   └── input-number.component.ts
-│       │           │   ├── list-page/
-│       │           │   │   ├── structure/
-│       │           │   │   │   ├── list-page.controll.ts
-│       │           │   │   │   ├── list-page.factory.ts
-│       │           │   │   │   └── list-page.type.ts
-│       │           │   │   ├── list-page.component.html
-│       │           │   │   ├── list-page.component.scss
-│       │           │   │   └── list-page.component.ts
-│       │           │   ├── modal/
-│       │           │   │   ├── structure/
-│       │           │   │   │   ├── modal.controll.ts
-│       │           │   │   │   ├── modal.factory.ts
-│       │           │   │   │   └── modal.type.ts
-│       │           │   │   ├── modal.component.html
-│       │           │   │   ├── modal.component.scss
-│       │           │   │   └── modal.component.ts
-│       │           │   └── select/
-│       │           │       ├── structure/
-│       │           │       │   ├── select.controll.ts
-│       │           │       │   ├── select.factory.ts
-│       │           │       │   └── select.type.ts
-│       │           │       ├── select.component.html
-│       │           │       ├── select.component.scss
-│       │           │       └── select.component.ts
-│       │           ├── enums/
-│       │           ├── interfaces/
-│       │           ├── pipes/
-│       │           ├── services/
-│       │           ├── types/
-│       │           ├── utils/
-│       │           └── shared.module.ts
-│       ├── assets/
-│       ├── index.html
-│       ├── main.ts
-│       └── styles.scss
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── modules/
+│   │   │   │   ├── pages/
+│   │   │   │   │   ├── category/
+│   │   │   │   │   │   ├── cadastro/
+│   │   │   │   │       └── listagem/
+│   │   │   │   │   └── transaction/
+│   │   │   │   │       ├── cadastro/
+│   │   │   │   │       └── listagem/
+│   │   │   │   └── shared/
+│   │   │   │       ├── components/
+│   │   │   │       │   ├── icon/
+│   │   │   │       │   │   ├── icon.component.html
+│   │   │   │       │   │   ├── icon.component.scss
+│   │   │   │       │   │   └── icon.component.ts
+│   │   │   │       │   ├── input/
+│   │   │   │       │   │   ├── input.component.html
+│   │   │   │       │   │   ├── input.component.scss
+│   │   │   │       │   │   └── input.component.ts
+│   │   │   │       │   ├── input-number/
+│   │   │   │       │   │   ├── input-number.component.html
+│   │   │   │       │   │   ├── input-number.component.scss
+│   │   │   │       │   │   └── input-number.component.ts
+│   │   │   │       │   ├── notice/
+│   │   │   │       │   │   ├── notice.component.html
+│   │   │   │       │   │   ├── notice.component.scss
+│   │   │   │       │   │   └── notice.component.ts
+│   │   │   │       │   ├── pagination/
+│   │   │   │       │   │   ├── pagination.component.html
+│   │   │   │       │   │   ├── pagination.component.scss
+│   │   │   │       │   │   └── pagination.component.ts
+│   │   │   │       │   ├── select/
+│   │   │   │       │   │   ├── select.component.html
+│   │   │   │       │   │   ├── select.component.scss
+│   │   │   │       │   │   └── select.component.ts
+│   │   │   │       ├── services/
+│   │   │   │       │   └── wallet-api.service.ts
+├── .dockerignore
 ├── .gitignore
-├── README.md
 ├── DigitalWallet.slnx
+├── docker-compose.yml
 ├── Dockerfile
-└── docker-compose.yml
+└── README.md
 ```
 </details>

@@ -1,0 +1,38 @@
+fieldset {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+dl {
+  margin: 12px 0 0;
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 18px;
+    padding: 14px 0;
+  }
+  div + div {
+    border-top: 1px solid var(--border);
+  }
+}
+
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0 0 0 auto;
+  text-align: right;
+  max-width: 70%;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+app-notice {
+  margin-top: 16px;
+}

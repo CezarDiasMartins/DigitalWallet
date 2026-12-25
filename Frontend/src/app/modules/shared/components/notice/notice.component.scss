@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+div {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.925rem;
+  overflow-wrap: anywhere;
+}
+
+app-icon {
+  margin-top: 2px;
+}
+
+.error {
+  background: #fff0f2;
+  color: #a22541;
+}
+
+.success {
+  background: #e4f7ef;
+  color: #076646;
+}
+
+.warning {
+  background: #fff5e3;
+  color: #894614;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

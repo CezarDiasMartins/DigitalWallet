@@ -1,0 +1,26 @@
+@use '../field';
+
+span {
+  position: relative;
+  min-width: 0;
+}
+
+select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+svg {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: #53637b;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}

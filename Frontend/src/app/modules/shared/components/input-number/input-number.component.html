@@ -1,0 +1,26 @@
+<label>
+  {{ label() }}
+  <span class="control">
+    @if (prefix()) {
+      <span class="prefix">{{ prefix() }}</span>
+    }
+    <input
+      #field
+      type="text"
+      [inputMode]="precision() ? 'decimal' : 'numeric'"
+      [placeholder]="placeholder()"
+      [attr.aria-invalid]="!!error()"
+      [disabled]="disabled()"
+      [value]="display()"
+      (click)="integerWarning.set(false)"
+      (select)="integerWarning.set(false)"
+      (input)="edit(field)"
+      (blur)="finish()"
+    />
+  </span>
+  @if (integerWarning()) {
+    <small class="error" role="status">Use apenas inteiros.</small>
+  } @else if (error() || hint()) {
+    <small [class.error]="error()">{{ error() || hint() }}</small>
+  }
+</label>

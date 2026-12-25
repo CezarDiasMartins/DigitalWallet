@@ -1,0 +1,9 @@
+<div [class]="type()" [attr.role]="type() === 'error' ? 'alert' : 'status'">
+  <app-icon [name]="type() === 'success' ? 'check' : 'alert'" />
+  <span>
+    <ng-content />
+    @if (retryable()) {
+      <button type="button" (click)="retry.emit()">Tentar novamente</button>
+    }
+  </span>
+</div>

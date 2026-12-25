@@ -1,0 +1,137 @@
+<main class="container">
+  <div class="intro">
+    <h1>Componentes</h1>
+    <p>Teste os campos do formulário e a paginação com dados de exemplo.</p>
+  </div>
+
+  <div class="demo">
+    <section>
+      <h2>
+        <span class="icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <path d="M7 9h10M7 13h5M7 16h3" />
+          </svg>
+        </span>
+        Formulário
+      </h2>
+      <form [formGroup]="form" (ngSubmit)="add()">
+        @let fields = form.controls;
+        <app-input
+          label="Descrição"
+          placeholder="Ex. Café da manhã"
+          formControlName="description"
+          [maxLength]="150"
+          [error]="
+            fields.description.touched && fields.description.invalid ? 'Informe a descrição.' : ''
+          "
+        />
+        <app-select label="Categoria" formControlName="categoryId" [options]="categories" />
+        <div class="numbers">
+          <app-input-number
+            label="Quantidade"
+            formControlName="quantity"
+            hint="Somente inteiros"
+            placeholder="0"
+            [error]="fields.quantity.touched && fields.quantity.invalid ? 'Use 1 ou mais.' : ''"
+          />
+          <app-input-number
+            label="Valor unitário"
+            formControlName="unitPrice"
+            prefix="R$"
+            [precision]="2"
+            hint="2 casas decimais"
+            placeholder="0,00"
+            [error]="
+              fields.unitPrice.touched && fields.unitPrice.invalid ? 'Use um valor positivo.' : ''
+            "
+          />
+        </div>
+        <div class="total">
+          Total
+          <strong>{{ currency.format(total) }}</strong>
+        </div>
+        <button class="btn" type="submit">
+          <app-icon name="add" />
+          Adicionar à lista
+        </button>
+        @if (message()) {
+          <app-notice type="success">{{ message() }}</app-notice>
+        }
+      </form>
+    </section>
+
+    <section class="list">
+      <h2>
+        <span class="icon">
+          <app-icon name="list" />
+        </span>
+        Paginação
+      </h2>
+      <table aria-label="Transações de exemplo">
+        <thead>
+          <tr>
+            <th scope="col">Descrição</th>
+            <th scope="col" class="category">Categoria</th>
+            <th scope="col">Qtd.</th>
+            <th scope="col">Valor total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row) {
+            <tr>
+              <td>
+                <div class="description">
+                  <span class="icon" [attr.data-icon]="row.category.icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      @switch (row.category.icon) {
+                        @case ('cart') {
+                          <path
+                            d="M2 3h3l2.4 12h11l2.5-8H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0m9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"
+                          />
+                        }
+                        @case ('car') {
+                          <path
+                            d="m4 10 2-5h12l2 5m-16 0h16l2 3v5H2v-5l2-3Zm1 8v2m14-2v2M6 14h1m10 0h1"
+                          />
+                        }
+                        @case ('home') {
+                          <path d="m2 11 10-9 10 9m-18-1v11h6v-7h4v7h6V10" />
+                        }
+                        @case ('heart') {
+                          <path
+                            d="M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7l-8 8Zm-8-9h5l2-3 2 6 2-3h5"
+                          />
+                        }
+                        @case ('ticket') {
+                          <path
+                            d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Zm12 0v2m0 4v2m0 4v2"
+                          />
+                        }
+                      }
+                    </svg>
+                  </span>
+                  <div>
+                    {{ row.description }}
+                    <small>{{ row.category.label }}</small>
+                  </div>
+                </div>
+              </td>
+              <td class="category">{{ row.category.label }}</td>
+              <td>{{ row.quantity }}</td>
+              <td>{{ currency.format(row.total) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <footer>
+        <app-pagination
+          [showRange]="true"
+          [totalItems]="transactions().length"
+          [pageSize]="pageSize"
+          [(page)]="page"
+        />
+      </footer>
+    </section>
+  </div>
+</main>

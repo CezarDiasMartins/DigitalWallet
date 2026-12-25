@@ -1,0 +1,169 @@
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.panel {
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+app-pagination,
+.panel app-notice {
+  margin: 18px 24px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+  }
+  app-icon {
+    font-size: 1.6rem;
+  }
+  h2 {
+    margin: 16px 0 6px;
+    font-size: 1.15rem;
+  }
+  p {
+    color: var(--muted);
+  }
+  .btn {
+    margin-top: 20px;
+  }
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 0.94rem;
+  color: #465571;
+}
+
+th,
+td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #e8ecf4;
+  &:first-child {
+    padding-left: 24px;
+  }
+  &:last-child {
+    padding-right: 24px;
+  }
+}
+
+th {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+  background: #f9fafd;
+}
+
+.name {
+  width: 35%;
+  font-weight: 600;
+  color: var(--ink);
+
+  > div {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+  }
+  small {
+    display: none;
+  }
+}
+
+.name,
+.group {
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  text-align: right;
+  width: 1%;
+  div {
+    display: flex;
+    gap: 3px;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    color: #526480;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    &:hover {
+      color: var(--primary);
+      background: #ecf2ff;
+    }
+    &.remove:hover {
+      color: #c32c43;
+      background: #fff0f2;
+    }
+  }
+}
+
+@media (max-width: 940px) {
+  th,
+  td {
+    padding-inline: 8px;
+  }
+  .name {
+    width: 28%;
+  }
+}
+
+@media (max-width: 730px) {
+  thead,
+  .group,
+  .date {
+    display: none;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  td,
+  td:first-child,
+  td:last-child {
+    border: 0;
+    padding: 0;
+  }
+  .name,
+  .actions {
+    width: auto;
+  }
+  .name small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 3px;
+  }
+  .actions {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .list-heading .btn {
+    padding-inline: 12px;
+  }
+  app-pagination {
+    margin: 16px;
+  }
+}

@@ -1,0 +1,90 @@
+<main class="container wallet-page categories">
+  <div class="list-heading">
+    <h1>Categorias</h1>
+    <a class="btn" routerLink="/categoria/incluir">
+      <app-icon name="add" />
+      Nova categoria
+    </a>
+  </div>
+
+  @if (list.message()) {
+    <app-notice type="success">{{ list.message() }}</app-notice>
+  }
+
+  <section class="panel">
+    @if (list.records.isLoading()) {
+      <p class="status" role="status">Carregando categorias…</p>
+    } @else if (list.records.error()) {
+      <app-notice [retryable]="true" (retry)="list.records.reload()">
+        {{ errorMessage(list.records.error()) }}
+      </app-notice>
+    } @else if (list.records.hasValue()) {
+      @let result = list.records.value();
+      @if (result.data.length === 0) {
+        <div class="empty">
+          <span class="icon"><app-icon name="category" /></span>
+          <h2>Nenhuma categoria cadastrada</h2>
+          <p>Cadastre uma categoria de entrada ou saída para organizar suas transações.</p>
+        </div>
+      } @else {
+        <table aria-label="Categorias">
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Criada em</th>
+              <th scope="col" class="actions">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (category of result.data; track category.id) {
+              @let income = category.type === 'E';
+              @let type = income ? 'Entrada' : 'Saída';
+              <tr>
+                <td class="name">
+                  <div>
+                    <span class="icon" [class.income]="income" [class.expense]="!income">
+                      <app-icon [name]="income ? 'income' : 'expense'" />
+                    </span>
+                    <div>
+                      {{ category.name }}
+                      <small>{{ type }} · {{ date(category.createdAt) }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="group">
+                  <span class="badge" [class.income]="income" [class.expense]="!income">{{
+                    type
+                  }}</span>
+                </td>
+                <td class="date">{{ date(category.createdAt) }}</td>
+                <td class="actions">
+                  <div>
+                    @for (action of actions; track action.path) {
+                      <a
+                        [routerLink]="[action.path, category.id]"
+                        queryParamsHandling="preserve"
+                        [class.remove]="action.icon === 'delete'"
+                        [title]="action.label"
+                        [attr.aria-label]="action.label + ' ' + category.name"
+                      >
+                        <app-icon [name]="action.icon" />
+                      </a>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <app-pagination
+          [showRange]="true"
+          [totalItems]="result.totalData"
+          [pageSize]="list.pageSize"
+          [page]="list.page()"
+          (pageChange)="list.changePage($event)"
+        />
+      }
+    }
+  </section>
+</main>

@@ -1,13 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>DigitalWallet</title>
+    <title>Digital Wallet</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="wallet.svg" />
   </head>
   <body>
+    <header class="app-header">
+      <div class="container">
+        <a class="brand" href="/">
+          <img src="wallet.svg" alt="" width="38" height="38" />
+          Digital Wallet
+        </a>
+        <nav aria-label="Navegação principal">
+          <a href="/">Transações</a>
+          <a href="/categoria">Categorias</a>
+          <a href="/componentes">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+            </svg>
+            Componentes
+          </a>
+        </nav>
+      </div>
+    </header>
     <app-root></app-root>
   </body>
 </html>

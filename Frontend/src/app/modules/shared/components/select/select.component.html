@@ -1,0 +1,25 @@
+<label>
+  {{ label() }}
+  <span>
+    <select
+      class="control"
+      [attr.aria-invalid]="!!error()"
+      [disabled]="disabled()"
+      [ngModel]="value()"
+      [ngModelOptions]="{ standalone: true }"
+      (ngModelChange)="update($event)"
+      (blur)="onTouched()"
+    >
+      <option [ngValue]="null" disabled>{{ placeholder() || 'Selecione' }}</option>
+      @for (option of options(); track option.value) {
+        <option [ngValue]="option.value">{{ option.label }}</option>
+      }
+    </select>
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </span>
+  @if (error() || hint()) {
+    <small [class.error]="error()">{{ error() || hint() }}</small>
+  }
+</label>

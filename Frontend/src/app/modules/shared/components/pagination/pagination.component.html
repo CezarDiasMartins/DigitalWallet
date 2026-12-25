@@ -1,0 +1,47 @@
+@if (totalPages() > 0) {
+  @if (showRange()) {
+    <div aria-live="polite">
+      {{ (currentPage() - 1) * pageSize() + 1 }}–{{ end() }} de {{ totalItems() }}
+    </div>
+  }
+  <nav aria-label="Paginação">
+    <button
+      class="arrow"
+      type="button"
+      aria-label="Página anterior"
+      [disabled]="currentPage() === 1"
+      (click)="goTo(currentPage() - 1)"
+    >
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
+        <path d="M15 6l-6 6 6 6" />
+      </svg>
+    </button>
+
+    @for (item of pages(); track item) {
+      @if (typeof item === 'number') {
+        <button
+          type="button"
+          [attr.aria-label]="'Página ' + item"
+          [attr.aria-current]="item === currentPage() ? 'page' : null"
+          (click)="goTo(item)"
+        >
+          {{ item }}
+        </button>
+      } @else {
+        <span aria-hidden="true">…</span>
+      }
+    }
+
+    <button
+      class="arrow"
+      type="button"
+      aria-label="Próxima página"
+      [disabled]="currentPage() === totalPages()"
+      (click)="goTo(currentPage() + 1)"
+    >
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
+        <path d="M9 6l6 6-6 6" />
+      </svg>
+    </button>
+  </nav>
+}

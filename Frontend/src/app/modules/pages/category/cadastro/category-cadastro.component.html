@@ -1,0 +1,121 @@
+<main class="container record-page categories">
+  <a class="back" [routerLink]="back" queryParamsHandling="preserve">
+    <app-icon name="back" /> Voltar para categorias
+  </a>
+  <section class="panel record">
+    <div class="record-heading">
+      <span class="icon" [class.expense]="mode === 'excluir'">
+        <app-icon [name]="mode === 'excluir' ? 'delete' : 'category'" />
+      </span>
+      <h1>
+        @switch (mode) {
+          @case ('incluir') {
+            Nova categoria
+          }
+          @case ('editar') {
+            Editar categoria
+          }
+          @case ('visualizar') {
+            Visualizar categoria
+          }
+          @case ('excluir') {
+            Excluir categoria
+          }
+        }
+      </h1>
+    </div>
+
+    @if (category.isLoading()) {
+      <p class="status" role="status">Carregando dados…</p>
+    } @else if (category.error()) {
+      <app-notice [retryable]="true" (retry)="category.reload()">{{
+        errorMessage(category.error())
+      }}</app-notice>
+    } @else if (isForm) {
+      @let fields = form.controls;
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset [disabled]="busy()">
+          <app-input
+            label="Nome da categoria"
+            formControlName="name"
+            placeholder="Ex. Alimentação"
+            [maxLength]="100"
+            [error]="fields.name.touched && fields.name.invalid ? 'Informe o nome.' : ''"
+          />
+          <app-select
+            label="Tipo"
+            formControlName="type"
+            [options]="types"
+            placeholder="Selecione o tipo"
+            [hint]="
+              mode === 'editar'
+                ? 'O tipo não pode ser alterado após o cadastro.'
+                : 'Entradas aumentam o saldo e saídas diminuem o saldo.'
+            "
+            [error]="fields.type.touched && fields.type.invalid ? 'Escolha entrada ou saída.' : ''"
+          />
+        </fieldset>
+        @if (failure()) {
+          <app-notice>{{ failure() }}</app-notice>
+        }
+        <div class="toolbar">
+          <a class="btn secondary" [routerLink]="back" queryParamsHandling="preserve">Cancelar</a>
+          <button type="submit" class="btn" [disabled]="busy()">
+            <app-icon name="check" />
+            {{
+              busy() ? 'Salvando…' : mode === 'editar' ? 'Salvar alterações' : 'Salvar categoria'
+            }}
+          </button>
+        </div>
+      </form>
+    } @else if (category.value(); as item) {
+      @let income = item.type === 'E';
+      <dl>
+        <div>
+          <dt>Categoria</dt>
+          <dd>{{ item.name }}</dd>
+        </div>
+        <div>
+          <dt>Tipo</dt>
+          <dd>
+            <span class="badge" [class.income]="income" [class.expense]="!income">
+              <app-icon [name]="income ? 'income' : 'expense'" />{{ income ? 'Entrada' : 'Saída' }}
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt>Identificador</dt>
+          <dd>#{{ item.id }}</dd>
+        </div>
+        <div>
+          <dt>Registro</dt>
+          <dd>{{ registeredAt(item.createdAt) }}</dd>
+        </div>
+      </dl>
+      @if (mode === 'excluir') {
+        <app-notice type="warning"
+          >Confirma a exclusão desta categoria? Esta ação não pode ser desfeita.</app-notice
+        >
+        @if (failure()) {
+          <app-notice>{{ failure() }}</app-notice>
+        }
+        <div class="toolbar">
+          <a class="btn secondary" [routerLink]="back" queryParamsHandling="preserve">Cancelar</a>
+          <button type="button" class="btn danger" (click)="remove()" [disabled]="busy()">
+            <app-icon name="delete" />{{ busy() ? 'Excluindo…' : 'Excluir categoria' }}
+          </button>
+        </div>
+      } @else {
+        <div class="toolbar">
+          <a
+            class="btn"
+            [routerLink]="['/categoria/editar', item.id]"
+            queryParamsHandling="preserve"
+          >
+            <app-icon name="edit" /> Editar categoria
+          </a>
+        </div>
+      }
+    }
+  </section>
+</main>

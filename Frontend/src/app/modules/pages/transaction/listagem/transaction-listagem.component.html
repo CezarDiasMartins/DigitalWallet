@@ -1,0 +1,119 @@
+<main class="container wallet-page">
+  <section class="balance" aria-label="Saldo da carteira">
+    <div>
+      Saldo atual
+      <button
+        type="button"
+        [attr.aria-label]="hidden() ? 'Mostrar saldo' : 'Ocultar saldo'"
+        (click)="hidden.set(!hidden())"
+      >
+        <app-icon [name]="hidden() ? 'hidden' : 'eye'" />
+      </button>
+    </div>
+    @if (balance.error()) {
+      <button class="reload" type="button" (click)="balance.reload()">
+        Saldo indisponível · Tentar novamente
+      </button>
+    } @else {
+      <strong>{{
+        hidden() ? 'R$ ••••••' : balance.hasValue() ? currency.format(balance.value()) : '—'
+      }}</strong>
+    }
+  </section>
+
+  <div class="list-heading">
+    <h1>Transações</h1>
+    <a class="btn" routerLink="/incluir">
+      <app-icon name="add" />
+      Nova transação
+    </a>
+  </div>
+
+  @if (list.message()) {
+    <app-notice type="success">{{ list.message() }}</app-notice>
+  }
+
+  <section class="panel">
+    @if (list.records.isLoading() || categories.isLoading()) {
+      <p class="status" role="status">Carregando transações…</p>
+    } @else if (list.records.error() || categories.error()) {
+      <app-notice [retryable]="true" (retry)="retry()">
+        {{ errorMessage(list.records.error() || categories.error()) }}
+      </app-notice>
+    } @else if (list.records.hasValue() && categories.hasValue()) {
+      @let result = list.records.value();
+      @if (result.data.length === 0) {
+        <div class="empty">
+          <span class="icon"><app-icon name="receipt" /></span>
+          <h2>Nenhuma transação registrada</h2>
+          @if (!categories.value().size) {
+            <p>Crie uma categoria para registrar sua primeira transação.</p>
+            <a class="btn secondary" routerLink="/categoria/incluir">Criar categoria</a>
+          } @else {
+            <p>Use o botão Nova transação para registrar uma entrada ou saída.</p>
+          }
+        </div>
+      } @else {
+        <table aria-label="Transações">
+          <thead>
+            <tr>
+              <th scope="col">Descrição</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Data</th>
+              <th scope="col" class="amount">Valor</th>
+              <th scope="col" class="actions">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (transaction of result.data; track transaction.id) {
+              @let category = categories.value().get(transaction.categoryId);
+              @let income = category?.type === 'E';
+              @let expense = category?.type === 'S';
+              @let categoryName = category?.name || 'Sem categoria';
+              <tr>
+                <td class="name">
+                  <div>
+                    <span class="icon" [class.income]="income" [class.expense]="expense">
+                      <app-icon [name]="!category ? 'category' : income ? 'income' : 'expense'" />
+                    </span>
+                    <div>
+                      {{ transaction.title }}
+                      <small>{{ categoryName }} · {{ date(transaction.createdAt) }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="group">{{ categoryName }}</td>
+                <td class="date">{{ date(transaction.createdAt) }}</td>
+                <td class="amount" [class.positive]="income" [class.negative]="expense">
+                  {{ category ? (income ? '+' : '−') : '' }}{{ currency.format(transaction.value) }}
+                </td>
+                <td class="actions">
+                  <div>
+                    @for (action of actions; track action.path) {
+                      <a
+                        [routerLink]="[action.path, transaction.id]"
+                        queryParamsHandling="preserve"
+                        [class.remove]="action.icon === 'delete'"
+                        [title]="action.label"
+                        [attr.aria-label]="action.label + ' ' + transaction.title"
+                      >
+                        <app-icon [name]="action.icon" />
+                      </a>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <app-pagination
+          [showRange]="true"
+          [totalItems]="result.totalData"
+          [pageSize]="list.pageSize"
+          [page]="list.page()"
+          (pageChange)="list.changePage($event)"
+        />
+      }
+    }
+  </section>
+</main>

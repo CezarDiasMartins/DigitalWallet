@@ -1,0 +1,97 @@
+@use '../../../shared/listagem';
+
+.balance {
+  padding: 28px 34px;
+  color: white;
+  background:
+    url('/balance.svg') right center / auto 100% no-repeat,
+    linear-gradient(112deg, #1e4acc, #3063eb 60%, #538aff);
+  border-radius: 19px;
+  margin-bottom: 36px;
+  box-shadow: 0 6px 18px #224bd51a;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+
+  button {
+    border: none;
+    padding: 4px;
+    display: inline-flex;
+    background: transparent;
+    &:hover {
+      background: #ffffff22;
+      border-radius: 6px;
+    }
+    &:focus-visible {
+      outline-color: white;
+    }
+  }
+
+  strong,
+  .reload {
+    display: block;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    margin-top: 4px;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  .reload {
+    font-size: 1rem;
+    letter-spacing: normal;
+    padding: 10px 0;
+    text-decoration: underline;
+  }
+}
+
+.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.positive {
+  color: #087959;
+}
+.negative {
+  color: #c5374a;
+}
+
+@media (max-width: 940px) {
+  .balance {
+    background-position:
+      right -90px center,
+      center;
+  }
+}
+
+@media (max-width: 730px) {
+  .balance {
+    padding: 20px;
+    margin-bottom: 26px;
+    background-size:
+      auto 80%,
+      cover;
+    background-position:
+      right -48px bottom,
+      center;
+  }
+  .name {
+    grid-row: span 2;
+  }
+  .amount {
+    overflow-wrap: anywhere;
+    max-width: 40vw;
+  }
+}
+
+@media (max-width: 540px) {
+  .balance strong,
+  .balance .reload {
+    max-width: 65%;
+    text-align: left;
+  }
+}

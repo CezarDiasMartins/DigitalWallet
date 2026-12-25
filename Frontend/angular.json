@@ -62,7 +62,8 @@
               "buildTarget": "digital-wallet:build:production"
             },
             "development": {
-              "buildTarget": "digital-wallet:build:development"
+              "buildTarget": "digital-wallet:build:development",
+              "proxyConfig": "proxy.conf.json"
             }
           },
           "defaultConfiguration": "development"

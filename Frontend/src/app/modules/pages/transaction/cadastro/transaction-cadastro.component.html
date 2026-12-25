@@ -1,0 +1,174 @@
+<main class="container record-page">
+  <a class="back" [routerLink]="back" queryParamsHandling="preserve">
+    <app-icon name="back" /> Voltar para transações
+  </a>
+  <section class="panel record">
+    <div class="record-heading">
+      <span class="icon" [class.expense]="mode === 'excluir'">
+        <app-icon [name]="mode === 'excluir' ? 'delete' : 'receipt'" />
+      </span>
+      <h1>
+        @switch (mode) {
+          @case ('incluir') {
+            Nova transação
+          }
+          @case ('editar') {
+            Editar transação
+          }
+          @case ('visualizar') {
+            Visualizar transação
+          }
+          @case ('excluir') {
+            Excluir transação
+          }
+          @case ('imprimir') {
+            Comprovante de transação
+          }
+        }
+      </h1>
+    </div>
+
+    @if (data.isLoading()) {
+      <p class="status" role="status">Carregando dados…</p>
+    } @else if (data.error()) {
+      <app-notice [retryable]="true" (retry)="data.reload()">{{
+        errorMessage(data.error())
+      }}</app-notice>
+    } @else if (data.hasValue()) {
+      @let item = data.value();
+      @if (isForm && !item.options.length) {
+        <app-notice type="warning"
+          >Cadastre uma categoria antes de registrar uma transação.</app-notice
+        >
+        <div class="toolbar">
+          <a class="btn secondary" routerLink="/">Cancelar</a>
+          <a class="btn" routerLink="/categoria/incluir"><app-icon name="add" /> Nova categoria</a>
+        </div>
+      } @else if (isForm) {
+        @let fields = form.controls;
+        <form [formGroup]="form" (ngSubmit)="save()">
+          <fieldset [disabled]="busy()">
+            <app-input
+              label="Descrição"
+              formControlName="title"
+              placeholder="Ex. Supermercado"
+              [maxLength]="150"
+              [error]="fields.title.touched && fields.title.invalid ? 'Informe a descrição.' : ''"
+            />
+            <div class="transaction-fields">
+              <app-select
+                label="Categoria"
+                formControlName="categoryId"
+                placeholder="Selecione a categoria"
+                [options]="item.options"
+                [error]="
+                  fields.categoryId.touched && fields.categoryId.invalid
+                    ? 'Escolha uma categoria.'
+                    : ''
+                "
+              />
+              <app-input-number
+                label="Valor"
+                formControlName="value"
+                prefix="R$"
+                [precision]="2"
+                placeholder="0,00"
+                [error]="
+                  fields.value.touched && fields.value.invalid
+                    ? fields.value.hasError('pattern') && !fields.value.hasError('min')
+                      ? 'Use até 16 dígitos antes da vírgula.'
+                      : 'Informe um valor positivo.'
+                    : ''
+                "
+              />
+            </div>
+          </fieldset>
+          @if (failure()) {
+            <app-notice>{{ failure() }}</app-notice>
+          }
+          <div class="toolbar">
+            <a class="btn secondary" [routerLink]="back" queryParamsHandling="preserve">Cancelar</a>
+            <button type="submit" class="btn" [disabled]="busy()">
+              <app-icon name="check" />
+              {{
+                busy() ? 'Salvando…' : mode === 'editar' ? 'Salvar alterações' : 'Salvar transação'
+              }}
+            </button>
+          </div>
+        </form>
+      } @else if (item.transaction && item.category) {
+        @let transaction = item.transaction;
+        @let income = item.category.type === 'E';
+        <div class="summary">
+          <span class="badge" [class.income]="income" [class.expense]="!income">
+            <app-icon [name]="income ? 'income' : 'expense'" />
+            {{ income ? 'Entrada' : 'Saída' }}
+          </span>
+          <strong>{{ currency.format(transaction.value) }}</strong>
+        </div>
+        <dl>
+          <div>
+            <dt>Descrição</dt>
+            <dd>{{ transaction.title }}</dd>
+          </div>
+          <div>
+            <dt>Categoria</dt>
+            <dd>{{ item.category.name }}</dd>
+          </div>
+          <div>
+            <dt>Identificador</dt>
+            <dd>#{{ transaction.id }}</dd>
+          </div>
+          <div>
+            <dt>Registro</dt>
+            <dd>{{ registeredAt(transaction.createdAt) }}</dd>
+          </div>
+        </dl>
+        @if (mode === 'excluir') {
+          <app-notice type="warning"
+            >Confirma a exclusão desta transação? Esta ação não pode ser desfeita.</app-notice
+          >
+        }
+        @if (failure()) {
+          <app-notice>{{ failure() }}</app-notice>
+        }
+        <div class="toolbar">
+          @switch (mode) {
+            @case ('imprimir') {
+              <button class="btn secondary" type="button" (click)="download()" [disabled]="busy()">
+                <app-icon name="download" />{{ busy() ? 'Gerando PDF…' : 'Baixar PDF' }}
+              </button>
+              <button class="btn" type="button" (click)="print()">
+                <app-icon name="print" />Imprimir
+              </button>
+            }
+            @case ('excluir') {
+              <a class="btn secondary" [routerLink]="back" queryParamsHandling="preserve"
+                >Cancelar</a
+              >
+              <button type="button" class="btn danger" (click)="remove()" [disabled]="busy()">
+                <app-icon name="delete" />{{ busy() ? 'Excluindo…' : 'Excluir transação' }}
+              </button>
+            }
+            @case ('visualizar') {
+              <a
+                class="btn secondary"
+                [routerLink]="['/imprimir', transaction.id]"
+                queryParamsHandling="preserve"
+              >
+                <app-icon name="print" /> Imprimir
+              </a>
+              <a
+                class="btn"
+                [routerLink]="['/editar', transaction.id]"
+                queryParamsHandling="preserve"
+              >
+                <app-icon name="edit" /> Editar transação
+              </a>
+            }
+          }
+        </div>
+      }
+    }
+  </section>
+</main>
