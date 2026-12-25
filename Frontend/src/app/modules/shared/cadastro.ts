@@ -26,7 +26,7 @@ export abstract class Cadastro {
   readonly id = input<string>();
 
   protected registeredAt(value: string): string {
-    return timestamp.format(new Date(value)) + ' UTC';
+    return timestamp.format(new Date(value));
   }
 
   protected submit(request: Observable<void>, message: string): void {

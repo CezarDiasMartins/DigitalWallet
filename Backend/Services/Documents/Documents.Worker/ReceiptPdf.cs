@@ -29,7 +29,7 @@ public static class ReceiptPdf
                 column.Item().Text(receipt.Title).SemiBold().FontSize(14);
                 column.Item().Text($"Categoria: {receipt.Category}");
                 column.Item().Text($"Transação: {receipt.TransactionId}");
-                column.Item().Text($"Registro: {receipt.CreatedAt.ToUniversalTime():dd/MM/yyyy HH:mm:ss} UTC");
+                column.Item().Text($"Registro: {receipt.CreatedAt.ToUniversalTime():dd/MM/yyyy HH:mm:ss}");
             });
             page.Footer().BorderTop(1).BorderColor("#CCDFDD").PaddingTop(10).Text("Digital Wallet").FontSize(9);
         })).GeneratePdf();
